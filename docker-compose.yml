@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  db:
+    build: ./database
+    environment:
+      POSTGRES_DB: votes
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+
+  voting:
+    build: ./voting
+    ports:
+      - "6110:6110"
+    depends_on:
+      - db
+
+  result:
+    build: ./result
+    ports:
+      - "6111:6111"
+    depends_on:
+      - db
