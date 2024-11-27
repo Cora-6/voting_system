@@ -9,6 +9,8 @@ services:
       POSTGRES_PASSWORD: password
     ports:
       - "5432:5432"
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
 
   voting:
     build: ./voting
@@ -16,6 +18,8 @@ services:
       - "6110:6110"
     depends_on:
       - db
+    networks:
+      - app-network
 
   result:
     build: ./result
@@ -23,3 +27,9 @@ services:
       - "6111:6111"
     depends_on:
       - db
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
