@@ -4,13 +4,17 @@ services:
   db:
     build: ./database
     environment:
-      POSTGRES_DB: votes
+      POSTGRES_DB: votingdb
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
     ports:
       - "5432:5432"
     volumes:
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - app-network
+    dns:
+      - 8.8.8.8
 
   voting:
     build: ./voting
@@ -20,6 +24,8 @@ services:
       - db
     networks:
       - app-network
+    dns:
+      - 8.8.8.8
 
   result:
     build: ./result
@@ -29,6 +35,8 @@ services:
       - db
     networks:
       - app-network
+    dns:
+      - 8.8.8.8
 
 networks:
   app-network:
