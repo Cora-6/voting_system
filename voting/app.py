@@ -4,7 +4,7 @@ import datetime
 import logging
 from flask_cors import CORS
 
-app = Flask(__name__, static_folder='../static/voting', static_url_path='')
+app = Flask(__name__, static_folder='./static', static_url_path='')
 CORS(app)
 
 # Configure logging
@@ -12,7 +12,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(mess
 
 def get_db_connection():
     try:
-        conn = psycopg2.connect(host='db', database='votes', user='user', password='password')
+        conn = psycopg2.connect(host='db', database='votingdb', user='user', password='password')
         return conn
     except psycopg2.OperationalError as e:
         logging.error(f"Database connection failed: {e}")
@@ -42,13 +42,13 @@ def logs():
     with open('logs.txt', 'r') as f:
         return f.read()
 
-@app.route('/')
-def serve_voting_page():
-    return send_from_directory(app.static_folder, 'index.html')
-
 @app.route('/<path:path>')
 def serve_static_files(path):
     return send_from_directory(app.static_folder, path)
+
+@app.route('/')
+def serve_voting_page():
+    return send_from_directory(app.static_folder, 'index.html')
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=6110, debug=True)

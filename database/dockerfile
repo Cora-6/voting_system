@@ -2,7 +2,7 @@
 FROM postgres:latest
 
 # Set environment variables for PostgreSQL
-ENV POSTGRES_DB=votes
+ENV POSTGRES_DB=votingdb
 ENV POSTGRES_USER=user
 ENV POSTGRES_PASSWORD=password
 
