@@ -1,7 +1,7 @@
 from flask import Flask, jsonify, send_from_directory
 import psycopg2
 import logging
-app = Flask(__name__, static_folder='./result', static_url_path='')
+app = Flask(__name__, static_folder='./static', static_url_path='')
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
 def get_db_connection():
