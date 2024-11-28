@@ -1,17 +1,115 @@
+/* 基本的样式 */
 body {
     font-family: Arial, sans-serif;
     text-align: center;
-    margin-top: 50px;
+    margin-top: 60px;
+    background-color: #FEFACD; 
 }
 
-button {
-    font-size: 20px;
-    margin: 10px;
+h1 {
+    font-size: 50px;
+    font-family: 'Arial', sans-serif; 
+    font-weight: 700; 
+    color: #333;
+    text-align: center; 
+    line-height: 1.2; 
+    letter-spacing: -1px; /* 微调字母间距 */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* 添加轻微的文本阴影 */
+    margin-bottom: 30px; /* 增加底部边距，提供足够的呼吸空间 */
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+button:hover {
+    opacity: 0.8; /* 鼠标悬停时稍微降低透明度 */
+}
+
+h1 {
+    animation: fadeInUp 1s ease-in-out;
+}
+
+.choose-button {
+    font-size: 25px;
+    margin-top: 2%;
+    margin-left: 10px;
+    margin-right: 10px;
     padding: 10px 20px;
+    border: none ;
+    border-radius: 5px ;
+    cursor: pointer ;
+    transition: background-color 0.3s, color 0.3s ;
 }
 
-#message {
-    margin-top: 20px;
+#vote-cats {
+    background-color: #6495ed; /* 蓝色 */
+    color: white;
+}
+
+#vote-dogs {
+    background-color: #ff6347; /* 红色 */
+    color: white;
+}
+
+button:hover {
+    opacity: 0.8; /* 鼠标悬停时稍微降低透明度 */
+}
+
+/* 左下角的装饰性图片 */
+#decorative-image {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    width: 600px; /* 根据需要调整宽度 */
+    height: auto; /* 保持图片比例 */
+    transform: translateX(-40%);
+}
+
+/* 消息弹框样式 */
+.message-box {
+    display: none; /* 默认隐藏 */
+    position: fixed;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.8); /* 半透明白色背景 */
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000; /* 确保在其他元素之上 */
+    max-width: 400px;
+    text-align: center;
+}
+
+#message-text {
     font-size: 18px;
-    color: green;
+    color: rgb(0, 0, 0);
+    margin: 0 0 10px 0; /* 底部间距 */
+}
+
+#close-message {
+    background-color: #d2d0d0;
+    color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 10px; 
+    width: 30px; 
+    font-size: 10px; 
+}
+
+#close-message:hover {
+    opacity: 0.8; /* 鼠标悬停时稍微降低透明度 */
 }

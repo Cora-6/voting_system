@@ -1,7 +1,39 @@
 body {
     font-family: Arial, sans-serif;
     text-align: center;
-    margin-top: 50px;
+    margin-top: 60px;
+    background-color: #FEFACD; 
+}
+
+h1 {
+    font-size: 50px;
+    font-family: 'Arial', sans-serif; 
+    font-weight: 700; 
+    color: #333;
+    text-align: center; 
+    line-height: 1.2; 
+    letter-spacing: -1px; /* 微调字母间距 */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* 添加轻微的文本阴影 */
+    margin-bottom: 30px; /* 增加底部边距，提供足够的呼吸空间 */
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+button:hover {
+    opacity: 0.8; /* 鼠标悬停时稍微降低透明度 */
+}
+
+h1 {
+    animation: fadeInUp 1s ease-in-out;
 }
 
 #results {
@@ -9,5 +41,29 @@ body {
 }
 
 .result-item {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    padding: 10px;
     margin: 10px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
+
+/* 左下角的装饰性图片 */
+#decorative-image {
+    position: absolute;
+    bottom: 20px;
+    /* left: 50%; */
+    width: 200px; /* 根据需要调整宽度 */
+    height: auto; /* 保持图片比例 */
+    transform: translateX(-40%);
+}
+/* .result-name {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.result-votes, .result-percentage, .result-last-vote {
+    font-size: 1em;
+    margin: 5px 0;
+} */
