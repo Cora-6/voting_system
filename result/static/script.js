@@ -5,6 +5,10 @@ function fetchResults() {
         const resultsDiv = document.getElementById('results');
         resultsDiv.innerHTML = '';
         const totalVotes = data.reduce((acc, curr) => acc + curr.vote_count, 0);
+        // Display total votes
+        const totalVotesDiv = document.getElementById('total-votes');
+        totalVotesDiv.innerHTML = `<h2>Total Votes: ${totalVotes}</h2>`;
+        
         data.forEach(item => {
             const resultItem = document.createElement('div');
             resultItem.className = 'result-item';
