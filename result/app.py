@@ -11,6 +11,11 @@ def get_db_connection():
     except psycopg2.OperationalError as e:
         logging.error(f"Database connection failed: {e}")
         return None
+
+@app.route('/<path:path>')
+def serve_static_files(path):
+    return send_from_directory(app.static_folder, path)
+
 @app.route('/results', methods=['GET'])
 def results():
     conn = get_db_connection()
@@ -23,11 +28,10 @@ def results():
     cur.close()
     conn.close()
     return jsonify(results)
+
 @app.route('/')
 def serve_result_page():
     return send_from_directory(app.static_folder, 'index.html')
-@app.route('/<path:path>')
-def serve_static_files(path):
-    return send_from_directory(app.static_folder, path)
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=6111)

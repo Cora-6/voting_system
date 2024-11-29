@@ -18,6 +18,29 @@ def get_db_connection():
         logging.error(f"Database connection failed: {e}")
         return None
 
+#To show sql
+@app.route('/show_votes', methods=['GET'])
+def show_votes():
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'status': 'error', 'message': 'Database connection failed'}), 500
+
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT * FROM votes")
+            rows = cur.fetchall()
+            return jsonify(rows)
+    except Exception as e:
+        logging.error(f"Error fetching votes: {e}")
+        return jsonify({'status': 'error', 'message': 'Failed to fetch votes'}), 500
+    finally:
+        conn.close()
+
+#To show static
+@app.route('/<path:path>')
+def serve_static_files(path):
+    return send_from_directory(app.static_folder, path)
+
 @app.route('/vote', methods=['POST'])
 def vote():
     option = request.json['option']
@@ -37,35 +60,9 @@ def vote():
 
     return jsonify({'status': 'success'})
 
-@app.route('/logs', methods=['GET'])
-def logs():
-    with open('logs.txt', 'r') as f:
-        return f.read()
-
-@app.route('/<path:path>')
-def serve_static_files(path):
-    return send_from_directory(app.static_folder, path)
-
 @app.route('/')
 def serve_voting_page():
     return send_from_directory(app.static_folder, 'index.html')
-
-@app.route('/show_votes', methods=['GET'])
-def show_votes():
-    conn = get_db_connection()
-    if conn is None:
-        return jsonify({'status': 'error', 'message': 'Database connection failed'}), 500
-
-    try:
-        with conn.cursor() as cur:
-            cur.execute("SELECT * FROM votes")
-            rows = cur.fetchall()
-            return jsonify(rows)
-    except Exception as e:
-        logging.error(f"Error fetching votes: {e}")
-        return jsonify({'status': 'error', 'message': 'Failed to fetch votes'}), 500
-    finally:
-        conn.close()
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=6110, debug=True)
